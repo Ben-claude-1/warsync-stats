@@ -9,9 +9,11 @@
     "watch": "esbuild src/main.js --bundle --format=esm --splitting --outdir=dist --target=es2020 --sourcemap --watch",
     "test": "playwright test",
     "test:headed": "playwright test --headed",
-    "test:report": "playwright show-report"
+    "test:report": "playwright show-report",
+    "lint": "biome lint"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.9",
     "@playwright/test": "^1.62.1",
     "esbuild": "^0.28.1"
   }
