@@ -192,11 +192,11 @@ TREFFER_RUHE = 0.6
 FELD_BESTAETIGT = 0.70
 
 
-def feld_text(g: Geraet, bild=None, lang: str = "deu") -> str:
+def feld_text(g: Geraet, bild=None, lang: str = "deu", psm: int = 7) -> str:
     """Was im Suchfeld steht."""
     bild = g.bild() if bild is None else bild
     x0, y0, x1, y1 = FELD_TEXT_BOX
-    return v.ocr(bild, (x0, y0 + _VERSATZ, x1, y1 + _VERSATZ), psm=7,
+    return v.ocr(bild, (x0, y0 + _VERSATZ, x1, y1 + _VERSATZ), psm=psm,
                  lang=lang).strip()
 
 
@@ -217,6 +217,13 @@ def feld_pruefen(g: Geraet, name: str, bild=None) -> tuple[bool | None, str]:
         en = feld_text(g, bild, lang="eng")
         if feld_traegt(name, en):
             return True, en
+        # Dritte Lesung (25.11.2026): kurze Namen in Kleinbuchstaben (`isa`)
+        # liest psm 7 als leer, das Feldbild zeigt sie richtig. psm 8 =
+        # einzelnes Wort.
+        for lang in ("eng", "deu"):
+            w = feld_text(g, bild, lang=lang, psm=8)
+            if feld_traegt(name, w):
+                return True, w
     return passt, jetzt
 
 
@@ -327,6 +334,12 @@ def name_eingeben(g: Geraet, name: str, versuche: int = 4) -> bool:
         _log(f"     Suchfeld traegt {jetzt!r} statt {name!r} — noch einmal "
              f"({versuch}/{versuche}).")
         _feldbild_ablegen(g, name, versuch)
+    # Kurzer Name (`isa`), den die Erkennung gar nicht liest (leer, nicht falsch):
+    # das Feldbild zeigt ihn richtig (25.11.2026). Die Zeile entscheidet — die
+    # Gegenprobe verlangt Name **und** Heldenkraft, ein leeres Feld fiele dort durch.
+    if not jetzt and len(_ascii_kern(name)) <= 3:
+        _log(f"     Feld fuer {name!r} nicht lesbar (kurzer Name) — Zeile entscheidet.")
+        return True
     return False
 
 

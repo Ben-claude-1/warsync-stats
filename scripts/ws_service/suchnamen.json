@@ -6,5 +6,16 @@
   "_gs EwiRok g": "17.11.2026: Kadername stammt aus der Texterkennung des Allianz-Protokolls; 'gs'/'g' sind vermutlich Zierzeichen um den Namen. Unter 'gs EwiRok g' lieferte das Suchfeld keine Zeile (cs_probe 17.11.), Ben hat sie von Hand als BE gesetzt. Deshalb nur den Kern tippen. Ungeprueft, ob das Suchfeld Teilwoerter findet - beim naechsten Lauf auf eine Zeile achten.",
   "gs EwiRok g": "EwiRok",
   "_HiIm Poli": "17.11.2026: Suchlauf fand unter 'HiIm Poli' keine Zeile; das Allianz-Protokoll nennt ihn teils 'Hi Im Poli'. Nur den Kern tippen.",
-  "HiIm Poli": "Poli"
+  "HiIm Poli": "Poli",
+  "_Botti cords": "26.11.2026, GEPRUEFT im Suchfeld der Mitgliederliste (Allianz → Mitglieder): 'Botti' findet genau eine Zeile 'Botti' mit hochgestelltem 'cords' (R3, 261,5M). Das Protokoll las 'Botti cords'.",
+  "Botti cords": "Botti",
+  "_EI Capitan Hurt": "26.11.2026, GEPRUEFT im Suchfeld der Mitgliederliste (Allianz → Mitglieder): 'Capitan' und 'Capitan Hurt' finden 'El Capitan Hurt' (R3, 203,1M). Die Erkennung las 'EI'; I und l sind in der Spielschrift nicht zu unterscheiden, darum nur 'Capitan'.",
+  "EI Capitan Hurt": "Capitan",
+  "_上三 Norn": "26.11.2026, GEPRUEFT im Suchfeld der Mitgliederliste (Allianz → Mitglieder): '노른 Norn' (ueber die Zwischenablage) und 'Norn' finden '노른 Norn' (R3, 238,8M). Die Erkennung machte aus dem Hangul '上三'.",
+  "上三 Norn": "노른 Norn",
+  "_King Banana": "26.11.2026, GEPRUEFT im Suchfeld der Mitgliederliste (Allianz → Mitglieder): 'King' findet nichts, 'Kíng' und 'Kíng Bánana' finden 'Kíng Bánana' (R3, 250,3M). Das Suchfeld unterscheidet Akzente.",
+  "King Banana": "Kíng Bánana",
+  "_Nightshade": "26.11.2026: Kein Suchname. In der Mitgliederliste gibt es keinen Nightshade (Ben bestaetigt). Der Eintrag im Allianz-Protokoll (Beitritt 20.11.) stammt vermutlich aus einer Fehllesung; im Tool inaktiv gesetzt.",
+  "_Valensvir": "26.11.2026, GEPRUEFT im Suchfeld der Mitgliederliste (Allianz → Mitglieder): 'ensvir' findet 'Valensvir' (R3, 201,9M); 'Valensvir', 'VaIensvir', 'Valens' und 'Vale' finden nichts — der Anfang besteht offenbar aus Zeichen, die nur lateinisch aussehen. Deshalb nur 'ensvir'.",
+  "Valensvir": "ensvir"
 }

@@ -613,6 +613,25 @@ Doppelpunkt an (`18-007>218-30`), der Ausdruck muss das zulassen.
   deshalb von Hand angetippt. Ursache vermutlich das Bild des aktiven ersten Reiters
   links im Streifen, das die Zeilenzerlegung verdirbt.
 
+## Suchnamen prüfen, wenn die Anmeldung zu ist (26.11.2026)
+
+Die Mitgliederliste hat **dasselbe wörtliche Suchfeld** wie die Teilnehmerliste und ist
+immer erreichbar: Basis → Allianz-Symbol rechts → Knopf „Mitglieder" (2560er-Bild bei
+etwa 1610, 1487) → Feld „Mitglieder suchen" (941, 1080). Ein Eintrag in `suchnamen.json`
+lässt sich dort jederzeit testen, statt bis zur nächsten Anmeldung zu warten. „Keine
+berechtigten Mitglieder gefunden" heißt: diese Schreibweise trifft niemanden.
+
+Gelernt dabei (Einmal-Skript `/tmp/mitglieder/schritt.py`, nicht im Repo):
+- **Akzente zählen.** `King` findet nichts, `Kíng` findet `Kíng Bánana`.
+- **Teilwörter gehen**, auch mitten im Namen: `ensvir` findet `Valensvir`, während
+  `Valensvir`, `VaIensvir`, `Valens` und `Vale` nichts finden. Der Anfang besteht dort
+  offenbar aus Zeichen, die nur lateinisch aussehen.
+- Hangul über die Zwischenablage (`노른 Norn`) funktioniert.
+- **Wer dort nicht steht, ist nicht in der Allianz** (oder heißt anders). Am 26.11.
+  fehlten Neiluj13, ஐ YiiChi ஐ, Nightshade und Orcozio WP. Die Austritte von Neiluj13 und YiiChi
+  hatte der Protokoll-Lauf nicht erfasst, sie wurden in `allianz_protokoll` nachgetragen.
+  Sonst hätte der nächste Lauf mit `--schreiben` YiiChi über ihren Zugang vom 11.11. wieder aktiv gesetzt.
+
 ## Von Hand scrollen, mitschreiben, hinterher auswerten
 
 Solange der Dienst nicht allein durch die Liste kommt (→ `bluestacks-steuerung.md`), gibt
