@@ -157,6 +157,30 @@ class Geraet:
     def app_laeuft(self) -> bool:
         return bool(self._sh("shell", "ps", "-A").find(self.cfg["package"]) >= 0)
 
+    def app_alter_s(self) -> float | None:
+        """Seit wie vielen Sekunden der Last-War-Prozess laeuft (None = laeuft nicht).
+
+        Gerechnet aus `/proc/<pid>/stat` (Feld 22, Startzeit in Ticks seit dem
+        Hochfahren) gegen `/proc/uptime` — beides Linux-Grundausstattung, also
+        unabhaengig davon, welche `ps`-Spalten die Toolbox im Gast kennt. Die
+        Tickrate ist im Android-Kernel 100 Hz.
+        """
+        try:
+            out = self._sh("shell", f"cat /proc/uptime; pid=$(pidof {self.cfg['package']}) "
+                                    f"&& cat /proc/${{pid%% *}}/stat", timeout=15)
+        except (subprocess.TimeoutExpired, OSError):
+            return None
+        zeilen = [z for z in out.splitlines() if z.strip()]
+        if len(zeilen) < 2 or ")" not in zeilen[1]:
+            return None
+        try:
+            uptime = float(zeilen[0].split()[0])
+            felder = zeilen[1].rsplit(")", 1)[1].split()
+            start = int(felder[19]) / 100.0      # Feld 22; nach „)“ beginnt Feld 3
+        except (ValueError, IndexError):
+            return None
+        return max(0.0, uptime - start)
+
     def app_starten(self, log=print) -> None:
         if self.app_laeuft():
             return

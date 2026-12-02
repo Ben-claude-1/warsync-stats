@@ -189,3 +189,25 @@ zusammen nicht. Der Titel ist raus.
 - `docs/sessions/2026-09-16-a00bedc9.md` — 6 von 48 langen Wischen mit Standbild
 - `docs/sessions/2026-09-02-34114a45.md` — MediaStore, Bild kommt nicht im Chat an
 - `docs/sessions/2026-09-02-5b960667.md` — „Pick From Mac" kann nicht übertragen
+
+## Fenster „Upgrade available" beim Kaltstart (02.12.2026)
+
+Steht das Fenster offen, bleibt BlueStacks im Start hängen: `Player.log` steht auf
+`[Initializing]`, die VM startet erst nach „upgrade popup closed". Daran sind die
+Nachtroutine vom 30.11. und die WS-Routine vom Dienstag, 01.12., 04:00 gescheitert.
+Ben: **mit dem X schließen, nie mit „Update"**. **Escape schließt das Fenster nicht** (am 02.12. probiert).
+`bluestacks_start.sh` klickt deshalb nach `open -a` bis zu sechsmal im Abstand von 10 s
+das X per `cliclick`, solange das Protokoll im Initialisieren hängt. Danach stößt es mit
+`launchApp` die Android-Instanz an. Das Popup ist ein eigenes Fenster „Upgrade available“
+(396×229 pt). Das X liegt 42 pt vom rechten und 43 pt vom oberen Rand: Bei Fenster
+391,408 ergibt das 745,451, am 02.12. so gemessen und mit Klick bestätigt
+(„Start Virtual Machine“ folgte). Die erste Fassung rechnete relativ zum Hauptfenster
+„BlueStacks Air“, lag ~21 pt daneben und traf nicht. Kein `screencapture` im Skript:
+In Terminal löst es den macOS-Dialog „Systemauswahl umgehen“ aus.
+
+## Reiterstreifen: 500 px statt 1000 px schieben (02.12.2026)
+
+Ein 1000-px-Wisch sprang über „Wüstensturm" hinweg: Vorher stand der Reiter halb am
+rechten Rand unter dem „New"-Abzeichen, danach halb am linken. Der Lauf brach mit
+„nicht gefunden" ab. Seit dem 02.12. schiebt `reiter_waehlen` 500 px weit, mit bis zu
+10 Versuchen.

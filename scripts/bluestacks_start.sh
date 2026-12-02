@@ -92,9 +92,78 @@ starte_instanz() {
 # das Startprotokoll meldete `cmd: Can't find service: window`. Der Befehl ist
 # ein Zuruf an eine laufende Huelle, kein Startbefehl. `open -a BlueStacks`
 # fuhr dagegen beide Male sauber durch.
+# **Das Fenster „Upgrade available" haelt den Kaltstart an.** Solange es offen
+# steht, bleibt `Player.log` auf `[Initializing]`, die virtuelle Maschine startet
+# nicht, und ADB kommt nie (30.11. und 02.12.2026, auch die Nachtroutine ist
+# daran gescheitert). Erst nach „upgrade popup closed" folgt im Protokoll
+# „[QTUI] Start Virtual Machine".
+#
+# Ben, 30.11.2026: **wegdruecken mit dem X, nie mit „Update"** — ein Update hat
+# am 13.10.2026 Last War deinstalliert.
+#
+# **Escape wirkt nicht** (02.12.2026, sechsmal gedrueckt, das Fenster blieb).
+# Geklickt wird deshalb das X, und zwar relativ zum Hauptfenster: das Fenster
+# „BlueStacks Air" mass 900×928 pt, das X sass 621/392 pt von seiner oberen
+# linken Ecke (Bildschirmfoto 02.12.2026 16:51; am 30.11. schloss derselbe
+# Punkt es mit `cliclick c:745,451`). „Update" liegt gut 130 pt tiefer — ein
+# verrutschter Klick trifft ihn nicht. Erfolg steht im Protokoll als
+# „upgrade popup closed".
+#
+# Kein Bildschirmfoto als Beleg: `screencapture` aus dem Terminal loest die
+# macOS-Abfrage „Terminal moechte … auf deinen Bildschirm zugreifen" aus, und
+# die blieb am 02.12. offen ueber dem Fenster stehen.
+LOG_BS="/Users/Shared/Library/Application Support/BlueStacks/Logs/Player.log"
+LOG_START=0
+_log_neu() { tail -c +"$((LOG_START + 1))" "$LOG_BS" 2>/dev/null; }
+upgrade_fenster_wegklicken() {
+    [ -f "$LOG_BS" ] || return 0
+    local neu pid geo x y
+    neu=$(_log_neu)
+    echo "$neu" | grep -q -E "upgrade popup closed|Start Virtual Machine" && return 0
+    echo "$neu" | grep -q "\[Initializing\]" || return 0
+    pid=$(pgrep -f "$PROC" | head -1)
+    [ -n "$pid" ] || return 0
+    # Das Upgrade-Fenster ist ein eigenes Fenster „Upgrade available" (396x229 Punkte).
+    # Das X sitzt 42 Punkte vom rechten und 43 vom oberen Rand (gemessen 02.12.2026:
+    # Fenster 391,408 → X bei 745,451). Die Rechnung relativ zum Hauptfenster lag
+    # ~21 Punkte daneben und traf nicht.
+    geo=$(osascript -e "tell application \"System Events\" to tell (first process whose unix id is $pid)
+            set w to first window whose name is \"Upgrade available\"
+            set {px, py} to position of w
+            set {sb, sh} to size of w
+            return (px as text) & \",\" & (py as text) & \",\" & (sb as text) & \",\" & (sh as text)
+          end tell" 2>/dev/null)
+    [ -n "$geo" ] || { echo "  (Fenster 'Upgrade available' nicht greifbar)"; return 0; }
+    IFS=, read -r gx gy gb gh <<<"$geo"
+    x=$(( gx + gb - 42 ))
+    y=$(( gy + 43 ))
+    echo ""
+    echo "  BlueStacks haengt im Start (Fenster 'Upgrade available') — klicke das X bei $x,$y ..."
+    osascript -e 'tell application "BlueStacks" to activate' >/dev/null 2>&1
+    sleep 0.5
+    /opt/homebrew/bin/cliclick "c:$x,$y" >/dev/null 2>&1
+}
+
 if ! pgrep -f "$PROC" >/dev/null; then
     echo "Starte BlueStacks Air ..."
+    [ -f "$LOG_BS" ] && LOG_START=$(stat -f %z "$LOG_BS")
     open -a BlueStacks
+    # Das Fenster erscheint nach ~10 s. Bis zu sechsmal im Abstand von 12 s
+    # nachsehen; sobald die VM startet, ist die Funktion ein Leerlauf.
+    for _ in 1 2 3 4 5 6; do
+        sleep 10
+        upgrade_fenster_wegklicken
+        sleep 2
+        _log_neu | grep -q -E "upgrade popup closed|Start Virtual Machine" && break
+    done
+    if _log_neu | grep -q "upgrade popup closed"; then
+        echo "  Upgrade-Fenster geschlossen."
+    fi
+    # `open` startet nur die Huelle (siehe unten). Nach dem Fenster die
+    # Android-Instanz mit Last War anstossen — am 30.11. stand sonst der
+    # Launcher da und ADB kam nicht.
+    sleep 3
+    starte_instanz
 elif [ -n "$NEU" ]; then
     echo "BlueStacks laeuft — Android-Instanz mit Last War hochfahren ..."
     starte_instanz

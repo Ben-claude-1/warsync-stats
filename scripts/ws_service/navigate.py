@@ -56,6 +56,13 @@ def auf_weltkarte(g: Geraet, bild=None) -> bool:
     return v.finde_wort(bild, _ANSICHT_BOX, "basis") is not None
 
 
+# Ab diesem Prozessalter ist Last War sicher fertig geladen. Gemessen am
+# 02.12.2026: Start von Last War 15:59:39, Hauptkarte 16:00:25 — 46 s. Mit
+# 300 s lief der zweite Lauf desselben Nachmittags (Spiel 2,6 min alt, Events-
+# Fenster offen) trotzdem in die vollen 180 s Wartezeit.
+WARM_AB_S = 120.0
+
+
 def warte_auf_spiel(g: Geraet, sekunden: float = 180.0, takt: float = 5.0,
                     log=print) -> bool:
     """Nach einem Kaltstart warten, bis Last War ueberhaupt etwas zeigt.
@@ -68,9 +75,23 @@ def warte_auf_spiel(g: Geraet, sekunden: float = 180.0, takt: float = 5.0,
     Rueckgabe: ob die Basis oder die Weltkarte sichtbar wurde. `False` ist kein
     Abbruch — ein Anmeldebonus oder ein Ereignisfenster deckt den Umschaltknopf
     zu, und genau dafuer ist `zur_hauptkarte` danach da.
+
+    **Laeuft das Spiel schon laenger, wird nicht drei Minuten gewartet.** Am
+    30.11.2026 standen drei Laeufe hintereinander je 180 s auf „Last War faehrt
+    hoch", obwohl das Spiel seit einer Stunde lief — es lag nur noch der
+    Event-Dialog des vorigen Laufs offen. Ist der Prozess aelter als
+    `WARM_AB_S`, gibt es keine Ladeleiste mehr, auf die zu warten waere: dann
+    zwei Blicke im Abstand von `takt`, danach uebernimmt `zur_hauptkarte`.
+    Das Alter kommt aus dem Prozess, nicht daraus, wer ihn gestartet hat — ein
+    Startskript, das BlueStacks vor dem Aufruf hochfaehrt, faellt so nicht
+    durch.
     """
+    alter = g.app_alter_s()                 # None: Auskunft fehlt, lieber lang warten
+    if alter is not None and alter >= WARM_AB_S:
+        sekunden = min(sekunden, takt)
+        log(f"  Last War laeuft seit {alter / 60:.0f} min — kein Hochfahren abzuwarten.")
     ende = time.monotonic() + sekunden
-    gemeldet = False
+    gemeldet = sekunden <= takt
     while True:
         bild = g.bild()
         if auf_hauptkarte(g, bild) or auf_weltkarte(g, bild):
@@ -157,7 +178,7 @@ def events_oeffnen(g: Geraet, log=print, versuche: int = 6) -> None:
 
 
 def reiter_waehlen(g: Geraet, name: str = "Wuestensturm", log=print,
-                   schiebe_versuche: int = 5) -> None:
+                   schiebe_versuche: int = 10) -> None:
     """Blatt waehlen — gesucht wird ueber den Reitertext, geprueft ueber den Titel.
 
     **Der aktive Reiter traegt kein Wort, sondern ein Bild.** Wer nur nach dem
@@ -183,8 +204,15 @@ def reiter_waehlen(g: Geraet, name: str = "Wuestensturm", log=print,
             log("  ... Titel passt noch nicht, weiter suchen.")
         if i < schiebe_versuche:
             log(f"  '{name}' nicht im Streifen — weiterschieben ({i + 1}) ...")
+            # **500 px, nicht 1000.** Ein Reiter ist ~410 px breit, und der
+            # Streifen schleudert nach. Am 02.12.2026 stand „Wüstensturm" vor dem
+            # Wisch halb am rechten Rand (unter dem „New"-Abzeichen, nicht
+            # lesbar) und danach halb am linken — ein 1000-px-Wisch sprang
+            # genau über ihn hinweg, der Lauf brach mit „nicht gefunden" ab.
+            # 500 px schieben rund anderthalb Reiter weiter; gemessen stand er
+            # danach frei in der Mitte.
             mitte_y = (box[1] + box[3]) // 2
-            g.wischen_quer(1900, 900, mitte_y, 900, pause_nach=1.2)
+            g.wischen_quer(1900, 1400, mitte_y, 900, pause_nach=1.2)
     raise NavigationFehler(
         f"Blatt '{name}' nicht gefunden. Laeuft das Event gerade ueberhaupt?")
 
