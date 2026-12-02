@@ -211,3 +211,83 @@ absichtlich stehen geblieben. Wenn sie weg sollen, sagen.
 In `/Users/ben` liegen drei weitere Mitschnitte (`session.md`,
 `session-2734b207.md`, `session-a7831694.md`). Die gehören zum dortigen Projekt
 und sind hier nicht angefasst.
+
+---
+## Auto-Komprimierung 2026-11-04 23:49
+
+(keine Zusammenfassung)
+
+---
+## Auto-Komprimierung 2026-11-15 22:43
+
+(keine Zusammenfassung)
+
+---
+## Auto-Komprimierung 2026-11-15 22:50
+
+(keine Zusammenfassung)
+
+---
+## Auto-Komprimierung 2026-11-15 23:01
+
+(keine Zusammenfassung)
+
+---
+## Auto-Komprimierung 2026-11-16 23:23
+
+(keine Zusammenfassung)
+
+---
+## Auto-Komprimierung 2026-11-17 00:25
+
+(keine Zusammenfassung)
+
+---
+## Auto-Komprimierung 2026-11-17 23:14
+
+(keine Zusammenfassung)
+
+---
+## Auto-Komprimierung 2026-11-17 23:22
+
+(keine Zusammenfassung)
+
+---
+## Auto-Komprimierung 2026-11-18 11:10
+
+(keine Zusammenfassung)
+
+---
+## Auto-Komprimierung 2026-11-18 22:59
+
+(keine Zusammenfassung)
+
+---
+## Auto-Komprimierung 2026-11-20 09:01
+
+(keine Zusammenfassung)
+
+---
+## Auto-Komprimierung 2026-11-26 10:21
+
+(keine Zusammenfassung)
+
+---
+## Auto-Komprimierung 2026-11-26 11:25
+
+(keine Zusammenfassung)
+
+---
+## Auto-Komprimierung 2026-11-30 18:28
+
+(keine Zusammenfassung)
+
+---
+## Auto-Komprimierung 2026-11-30 18:57
+
+(keine Zusammenfassung)
+
+---
+## Auto-Komprimierung 2026-12-02 15:58
+
+(keine Zusammenfassung)

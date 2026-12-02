@@ -40,7 +40,8 @@ STATUS_AUTONOMOUS_RUN.md
 db/dumps/
 
 # Oertliche Einstellungen und Sicherungskopien
-.claude/
+.claude/*
+!.claude/rules/
 *.cloudbak
 
 # zoom/ ist gemischt: fuenf Auswertungsskripte (28 KB) neben 68 Debugbildern
