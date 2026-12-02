@@ -312,3 +312,20 @@ Getestet in `tests/helden_besetzung.spec.js`.
 - `docs/sessions/2026-09-02-04461291.md` — T1-Typ-Integration, 62 Spieler importiert
 - `docs/sessions/2026-09-06-9ecfa6fb.md` — Heldenkraft für 87 Spieler
 - `docs/sessions/2026-09-08-c132e9fc.md` — OCR-Analyse für Truppenstärke aktiviert
+
+## Umfrage „stärkste Truppe“ (24.11.2026)
+
+Zweite Erhebung nach dem Zensus vom 28.09.: Allianzankündigung „Abfrage für ALLE“,
+Kommentar-Format `<Typ><Mio>` (`T46`, `TH 56`, `A 52`, `AH48`, `MH`). Gelesen über ADB aus
+BlueStacks (Allianz-Chat → Ankündigung → Kommentare). **Laborstufe wurde nicht abgefragt**
+— `lab_level` blieb unangetastet.
+
+- **Typ-Abbildung:** `TH`→`T`, `AH`/`AT`→`A`, `MH`/`MA`→`M` (`H` = Hybrid mit Schwerpunkt).
+- **Nachbesserer zählen mit dem späteren Eintrag** (EwiRok 48→45,7, scbraves15 A 47→AH 48,5).
+  Longrows „999“ ist ein Scherz, gewertet wurde `TH 58`.
+- **Geschrieben:** 64 Spieler (`t1`, `t1_type`, `t1_updated_at` = 24.11.) plus 64 Verlaufszeilen
+  `changed_by='T1-Umfrage (Allianzankuendigung)'`. Gegenproben: kein Wert sank, kein Typ wechselte.
+- **Nicht zugeordnet:** `BottiNeedTurkeyPlsss` (A 51) — im Kader steht nur `Botti cords`, ob
+  Umbenennung oder zweiter Account ist unklar; nicht geraten.
+- Namen im Kader weichen ab: `gs EwiRok g`, `上三 Norn`, `EI Capitan Hurt` (großes I),
+  `Kaaaaaaroooooo` (sieben a).

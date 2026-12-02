@@ -279,3 +279,54 @@ Aufstellung, Einsteller, Rückschreiben. Drei Teile sind eigens für den Schluch
 - **Rückschreiben in einem einzigen PATCH:** `csTeamAssign`, `csPlanA/B`, `csAnmeldungClosed` und `savedAt`. Zwei Schreibvorgänge hintereinander ließen dazwischen einen halben Stand stehen.
 
 **Der CS-Suchlauf pflegt jetzt auch die Heldenkraft**, wie der WS-Suchlauf (`tool.schreibe_heldenkraft`). Er nimmt sie nur aus Zeilen, die als die des Gesuchten bestätigt sind, und schreibt sie auch ohne `--schreiben`.
+
+## Einteilung im Spiel gegen das Tool prüfen (26.11.2026)
+
+**Die Fraktion steht auf der Kachel der Einsatztruppe, nicht im Banner.** Oben im
+Dialog „Teilnehmer anzeigen" steht „Fraktionspräferenz: Ordnungshüter", und zwar bei
+**beiden** Truppen gleich. Das ist der Wunsch der Allianz, nicht das Ergebnis.
+Ausgelost wird je Match. Das Ergebnis zeigt der Reiter „Schluchtsturm" auf den Kacheln
+A/B, mit Partner-Allianz bei Morgenbringern. Am 26.11. war A = Ordnungshüter und
+B = Morgenbringer (Partner [tiTN]). Im Tool stand B auf Ordnungshüter.
+
+**Die Fraktion im Tool hängt am Team.** Die Auswahl unter „Fraktion & Skills" zeigte
+bis dahin nur das Team, das im Reiter gewählt war. Deshalb fiel ein falsches B nicht
+auf. Seitdem stehen beide Teams untereinander mit je zwei Knöpfen
+(`tests/cs_fraktion_je_team.spec.js`). Ein Wechsel verwirft weiterhin die
+Aufstellung des betroffenen Teams.
+
+**Wer die Fraktion direkt in der DB umstellt, macht dasselbe wie `csSetFaction`:**
+`csPlan<T>={}`, `csReady<T>=false`, `csSlots<T>=null`. Dazu `savedAt` nachziehen.
+`csSlots` trägt die Fraktion in `f` und würde sonst die Vorgaben der alten Fraktion
+mitschleppen.
+
+**Lesen der Liste nach Anmeldeschluss.** `g.liste_weiter()` bewegt diesen Dialog
+nicht (0 px). Ein einfaches `input swipe` (x 1500, y 2000→1450, 1500 ms) scrollt
+zuverlässig. Rang-Gruppen klappen per Pfeil rechts (x≈1859) auf. Gesetzt oder Ersatz
+erkennt man am Blau-Rot-Abstand der beiden Badge-Felder: x 1500 = gesetzt,
+x 1760 = Ersatz, Name-y + 90, Badge ≈ +55…+60, leer ≈ −48 bzw. +15.
+
+**Die Kampfzeit ist kein Widerspruch.** Im Spiel stand 15:00 Ortszeit, im Tool
+`csTime` 16:00. Der Schlüssel 16:00 steht für 12:00 Serverzeit, im Winter also
+15:00 MEZ (siehe `.claude/rules/startzeiten.md`).
+
+## Teams wie in der Vorwoche, Ersatz gleichmäßig (30.11.2026)
+
+**Verteilt wird mit `scripts/cs_service/teams_verteilen.py`** (Vorwoche-Sicherung +
+Suchlauf-Bericht, `--schreiben`). Es schreibt nur `A`/`B`; wer gesetzt und wer Ersatz
+ist, rechnet danach die Rotation des Werkzeugs (`cs_plan.mjs`). Danach
+`event_ablauf cs --schreiben --ohne-mitglieder --ohne-suchlauf`.
+
+- Wer letzte Woche A/AE war, bleibt A; B/BE bleibt B. Der Wunsch im Spiel wird dann
+  nur gemeldet.
+- Neue nach Wunsch, ohne Wunsch ins kleinere Team, nie über 30.
+- **Spielen beide Teams zur selben Zeit (`csTime` A = B), wird der Überhang über 20
+  gleichmäßig verteilt** (Ben). Am 30.11. stand es zuerst A 20 + 0, B 20 + 4 — fällt in A
+  jemand aus, gibt es keinen Ersatz. Gewechselt hat, wer sich fürs kleinere Team gemeldet
+  hatte, der Schwächste zuerst (KlaMaVo, Narddiggity oao: B → A). Ergebnis 20 + 2 je Team.
+  Bei verschiedenen Kampfzeiten gilt die Regel nicht.
+
+**`warte_auf_spiel` wartet nicht mehr drei Minuten, wenn Last War längst läuft.** Am
+30.11. standen drei Läufe je 180 s auf „fährt hoch", obwohl nur der Event-Dialog des
+vorigen Laufs offen war. Ist der Prozess älter als 5 min (`device.app_alter_s`, aus
+`/proc`), folgt nach einem Blick gleich `zur_hauptkarte`.

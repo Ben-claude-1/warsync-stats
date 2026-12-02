@@ -1087,13 +1087,16 @@ export function csFraktionView(){
   return`
     ${csTeamTabs()}
     <div class="note info">Die Seite wird <strong>pro Match ausgelost</strong> und kann für Team A und Team B unterschiedlich sein.</div>
-    <div style="display:flex;gap:8px;margin-bottom:14px">
+    ${['A','B'].map(tt=>{const ft=csFaction(tt);return`
+    <div style="display:flex;gap:8px;align-items:stretch;margin-bottom:8px">
+      <div style="flex:0 0 74px;display:flex;align-items:center;font-size:13px;font-weight:800;color:${tt===t?'var(--acc)':'var(--tx2)'}">Team ${tt}</div>
       ${Object.entries(CS_FACTIONS).map(([k,v])=>`
-        <button onclick="csSetFaction('${t}','${k}')" style="flex:1;padding:12px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;
-          border:2px solid ${f===k?v.color:'var(--bd)'};background:${f===k?v.bg:'var(--card)'};color:${f===k?v.color:'var(--tx3)'}">
+        <button onclick="csSetFaction('${tt}','${k}')" style="flex:1;padding:10px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;
+          border:2px solid ${ft===k?v.color:'var(--bd)'};background:${ft===k?v.bg:'var(--card)'};color:${ft===k?v.color:'var(--tx3)'}">
           ${v.label}<div style="font-size:10px;font-weight:500;margin-top:3px">${v.setup}</div>
         </button>`).join('')}
-    </div>
+    </div>`;}).join('')}
+    <div style="height:6px"></div>
     <div class="card" style="margin-bottom:12px;border:2px solid ${F.color}44">
       <div class="ch" style="background:${F.bg}"><span style="color:${F.color}">⚡ Skills — ${F.label}</span><span class="ch-sub">${F.spawn}</span></div>
       <div class="cb">
