@@ -7,7 +7,7 @@ import { allianceLabel } from '../core/tenant.js';
 import { renderOverlay } from '../ui/overlay.js';
 
 // ====== SHELL ======
-export function pageTitle(){return{home:'Dashboard',ws:'Wüstensturm',cs:'Schluchtsturm',vs:'VS-Duell',zugfahrt:'Zugfahrt',allianz:'Allianz',umfragen:'Umfragen',profil:'Mein Profil',admin:'Admin-Panel',rankings:'Ranglisten'}[APP.page]||'WarSync';}
+export function pageTitle(){return{home:'Dashboard',ws:'Wüstensturm',cs:'Schluchtsturm',vs:'VS-Duell',zugfahrt:'Zugfahrt',allianz:'Allianz',umfragen:'Umfragen',profil:'Mein Profil',admin:'Admin-Panel',rankings:'Ranglisten',belege:'Anmeldebelege'}[APP.page]||'WarSync';}
 // Wo bisher „AR1S #1668" fest stand, steht jetzt die gerade gezeigte Allianz.
 // Für den Super-Admin wird daraus der Umschalter: er sitzt genau dort, wo der
 // Name steht, damit erkennbar bleibt, worauf er wirkt — auf alles darunter.

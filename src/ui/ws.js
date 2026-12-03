@@ -326,6 +326,7 @@ export function pageWS(){
       ${hasWS?`<button class="stab${v==='mail'?' on':''}" onclick="setWSView('mail')">Mail</button>`:''}
       <button class="stab${v==='ergebnis'?' on':''}" onclick="setWSView('ergebnis')">Ergebnisse</button>
       ${hasWS?`<button class="stab${v==='historie'?' on':''}" onclick="setWSView('historie')">📜 Historie</button>`:''}
+      ${hasWS?`<button class="stab" onclick="belegeOeffnen('ws')">📷 Belege</button>`:''}
       <button class="stab${v==='spieler'?' on':''}" onclick="setWSView('spieler')">Spieler</button>
     </div>
     ${v==='prio'?prioView():v==='anmeldung'?wsAnmeldung():v==='verteilung'?zuteilungView():v==='aufstellung'?wsAufstellung():v==='mail'?wsMailExport():v==='ergebnis'?wsErgebnis():v==='historie'?historieView():wsSpieler()}`;}

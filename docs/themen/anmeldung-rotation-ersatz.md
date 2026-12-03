@@ -338,6 +338,37 @@ Zeitpunkt, für den sie gelten. Das Fenster zeigt seit dem Nachtrag **acht** Woc
 Getestet in `tests/ws_anmeldehistorie.spec.js`, beide neuen Tests gegengeprüft: mit der alten
 Logik (jede Zeile deckt die Woche ab, „leer" vor der Teilnahme-Zeile) werden sie rot.
 
+## Seite „📷 Belege": alle Anmeldescreenshots, filterbar (03.12.2026)
+
+Auslöser: „Zeig mir den Screen von Ghost Fighter X am Montag bei Schluchtsturm" kam jede
+Woche neu. Die Bilder lagen längst in `ws_anmeldebeleg` (WS **und** CS, Suchlauf), waren aber
+nur über das 📷 der WS-Historie zu erreichen — für den Schluchtsturm gar nicht.
+
+`src/ui/belege.js`, erreichbar über den Reiter **„📷 Belege"** im Wüstensturm und im
+Schluchtsturm (Event dort vorgewählt, im Filter aufhebbar; „← Zurück zum Event" führt zurück).
+Filter: **Event**, **Datum** (nur Tage, die es im gewählten Event gibt), **Spieler**
+(Teiltreffer). 20 Karten je Seite, Klick auf ein Bild öffnet die Großansicht.
+
+- **Kein Punkt in der unteren Leiste.** Ein elfter Punkt bricht sie am Handy auf drei Reihen
+  um (`tests/nav.spec.js` erwartet zwei); deshalb ein Reiter in beiden Events.
+- **Eigene Abfrage mit `sbGetAll`, nicht `APP.data.anmeldebeleg`.** Das Sammel-Laden in
+  `core/auth.js` nimmt ein einzelnes `sbGet`, und PostgREST deckelt bei 1000 Zeilen
+  (`PGRST_DB_MAX_ROWS`). Am 03.12.2026 standen 3 775 Belege in der Tabelle (3 153 WS,
+  622 CS) — die Historie sieht also nur die neuesten ~1000. Das 📷 dort ist davon betroffen,
+  für ältere Wochen fehlt es still; **offen**, die Seite hier ist es nicht.
+- **Bilder kommen erst beim Sichtbarwerden** (IntersectionObserver, `anmBelegBild` cacht):
+  die Tabelle wiegt rund 576 MB Base64, die Metadaten ohne Bild sind klein.
+- **Gefiltert wird nach Aufnahmetag, nicht nach `event_date`.** `event_date` ist der Event-Tag,
+  auf den ein Beleg zielt: der Schluchtsturm-Suchlauf vom Montag 30.11.2026 19:50 liegt unter
+  `2026-12-04`, der vom 23.11. unter `2026-11-27`. Wer „am Montag" sucht, fände ihn mit dem
+  Event-Datum nie. Der Aufnahmetag wird in `Europe/Berlin` gerechnet (`aufnahmeTag`); der
+  Event-Tag steht als „für Event …" auf der Karte.
+- **Das Suchfeld wird nicht neu gezeichnet**, nur die Liste darunter — sonst verlöre es bei
+  jedem Buchstaben den Fokus.
+
+Getestet in `tests/belege_seite.spec.js` (iPhone und Desktop), darunter 1 500 Belege über
+zwei Blöcke.
+
 ## Sessions
 
 - `docs/sessions/2026-08-28-9cd3d5fb.md` — Datenmodell Anmeldung/Rotation/Warteliste

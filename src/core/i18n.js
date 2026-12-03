@@ -1042,13 +1042,31 @@ export const I18N_EN={
  "Wüstensturm und Schluchtsturm zahlen auf denselben Zähler ein. Wer sich in derselben Woche für beide meldet und beide Male auf C landet, hat zweimal zugeschaut und steht mit einer 2 da.":"Desert Storm and Canyon Storm feed the same counter. Whoever signs up for both in the same week and lands on C both times has watched twice and shows up with a 2.",
  "Hier steht, wie oft ein Spieler angemeldet war, aber keinen der 30 Plätze bekommen hat (Knopf C in der Anmeldung). Der Zähler steigt bei jedem Anmeldeschluss um 1, sobald jemand wieder aufgestellt wird um 1 zurück, und nie unter 0. Wer sich gar nicht anmeldet, behält seinen Stand für die nächste Woche.":"This shows how often a player signed up but got none of the 30 slots (button C in the sign-up). The counter goes up by 1 at every sign-up deadline, back down by 1 as soon as someone is fielded again, and never below 0. Whoever does not sign up at all keeps their standing for next week.",
  "Die Liste ändert nichts von selbst: sie zeigt nur, wen du bevorzugen solltest. Dieselbe ⭐-Marke steht in beiden Anmeldungen neben dem Namen.":"The list changes nothing by itself: it only shows whom you should prefer. The same ⭐ mark appears next to the name in both sign-ups.",
- "Niemand wartet. Alle Angemeldeten haben zuletzt einen Platz bekommen — oder der erste Anmeldeschluss mit dem C-Knopf steht noch aus.":"Nobody is waiting. Everyone who signed up got a slot last time — or the first sign-up deadline with the C button is still ahead."
+ "Niemand wartet. Alle Angemeldeten haben zuletzt einen Platz bekommen — oder der erste Anmeldeschluss mit dem C-Knopf steht noch aus.":"Nobody is waiting. Everyone who signed up got a slot last time — or the first sign-up deadline with the C button is still ahead.",
+ "Belege":"Evidence",
+ "📷 Anmeldebelege":"📷 Sign-up evidence",
+ "Anmeldebelege":"Sign-up evidence",
+ "Event":"Event",
+ "Alle Events":"All events",
+ "Alle Daten":"All dates",
+ "Spieler suchen …":"Search player …",
+ "Filter zurücksetzen":"Reset filters",
+ "Keine Belege für diese Auswahl.":"No evidence for this selection.",
+ "Weiter →":"Next →",
+ "📷 Belege":"📷 Evidence",
+ "← Zurück zum Event":"← Back to event",
+ "Aufnahmetag":"Capture day",
+ "Lade Belege…":"Loading evidence…",
+ "Erneut versuchen":"Try again"
 };
 // Muster für Texte mit eingesetzten Werten (Namen, Zahlen, Daten).
 // Reihenfolge zählt — die erste passende Regel gewinnt.
 export const I18N_EN_RE=[
   [/^je (\d+) Namen$/,"$1 names each"],
   [/^(\d+) Wochen, neueste zuerst$/,"$1 weeks, newest first"],
+  [/^(\d+) Belege$/,"$1 evidence images"],
+  [/^Seite (\d+) von (\d+)$/,"Page $1 of $2"],
+  [/^Belege konnten nicht geladen werden: (.+)$/,"Evidence could not be loaded: $1"],
   // ── Beleg-Overlay (ui/anmeldehistorie.js) ──
   [/^(\d+) Beweisbilder$/,"$1 evidence images"],
   [/^Beweisbild · (.+)$/,"Evidence · $1"],

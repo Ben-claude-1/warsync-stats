@@ -981,6 +981,7 @@ export function pageCS(){
       <button class="stab${v==='aufstellung'?' on':''}" onclick="csSetView('aufstellung')">Aufstellung</button>
       <button class="stab${v==='fraktion'?' on':''}" onclick="csSetView('fraktion')">Fraktion &amp; Skills</button>
       <button class="stab${v==='mail'?' on':''}" onclick="csSetView('mail')">Mail</button>
+      <button class="stab" onclick="belegeOeffnen('cs')">📷 Belege</button>
     </div>
     ${v==='prio'?prioView():v==='anmeldung'?csAnmeldung():v==='fraktion'?csFraktionView():v==='mail'?csMailExport():csAufstellung()}`;
 }
